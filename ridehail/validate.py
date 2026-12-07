@@ -23,7 +23,10 @@ def validate_trip(row, validate_cities):
             try:
                 datetime.strptime(value, "%Y-%m-%dT%H:%M:%S%z")
             except ValueError:
-                return f"Invalid datetime format for {field}: {value}"
+                try:
+                    datetime.strptime(value, "%Y-%m-%dT%H:%M:%S.%f%z")
+                except ValueError:
+                    return f"Invalid datetime format for {field}: {value}"
 
     for field in ('fare_pln', 'distance_km'):
         value = row[field]
